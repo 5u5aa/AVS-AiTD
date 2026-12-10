@@ -1,0 +1,131 @@
+{
+  "model": "RandomForestClassifier, five-minute per-source activity windows",
+  "window_seconds": 300,
+  "severity_bands": {
+    "Low": "model score below 65%",
+    "Medium": "65% to below 85%",
+    "High": "85% or above"
+  },
+  "severity_note": "Provisional application thresholds; the model score is not calibrated probability of compromise.",
+  "feature_names": [
+    "requests",
+    "get_requests",
+    "post_requests",
+    "head_requests",
+    "other_method_requests",
+    "client_errors_4xx",
+    "server_errors_5xx",
+    "status_401",
+    "status_403",
+    "status_404",
+    "distinct_methods",
+    "distinct_targets",
+    "requests_with_query",
+    "rate_4xx",
+    "rate_5xx",
+    "rate_post",
+    "rate_404"
+  ],
+  "generated_data": {
+    "events": 9707,
+    "windows": 2186,
+    "train_windows": 1748,
+    "test_windows": 438,
+    "test_metrics": {
+      "accuracy": 0.9954337899543378,
+      "precision_suspicious": 1.0,
+      "recall_suspicious": 0.9565217391304348,
+      "f1_suspicious": 0.9777777777777777,
+      "confusion_matrix_true_normal_suspicious_predicted_normal_suspicious": [
+        [
+          392,
+          0
+        ],
+        [
+          2,
+          44
+        ]
+      ],
+      "false_positives": 0,
+      "false_negatives": 2
+    }
+  },
+  "public_training": {
+    "organization_x": {
+      "lines": 213205,
+      "matched_events": 11480,
+      "trusted_label_events": 11480,
+      "parse_failures": 5,
+      "files": 17,
+      "windows": 4089,
+      "known_attack_windows": 1800,
+      "unlabeled_windows": 2289,
+      "matched_event_counts_by_label": {
+        "dir_scan": 10889,
+        "sql_injection_attempt": 129,
+        "rce_read_file": 134,
+        "path_traversal": 7,
+        "bruteforce_login_web_attempt": 22,
+        "cross_site_scripting": 16,
+        "remote_code": 95,
+        "rce_shell": 55,
+        "shell_execution": 8,
+        "file_inclusion": 9,
+        "rce_java": 9,
+        "api_call": 6,
+        "rce_sysinfo": 4,
+        "dir_scan_go": 136
+      },
+      "excluded_labels": [
+        "bruteforce_login_web",
+        "cyberpanel_login_attempt",
+        "cyberpanel_login_success"
+      ]
+    },
+    "weak_attack_windows_added": 1800,
+    "unmatched_windows_used_as_normal": 0
+  },
+  "external_check": {
+    "organization_y": {
+      "lines": 7426129,
+      "matched_events": 4580748,
+      "trusted_label_events": 1758,
+      "excluded_label_events": 4578990,
+      "parse_failures": 3693,
+      "files": 163,
+      "windows": 201966,
+      "known_attack_windows": 1505,
+      "unlabeled_windows": 200461,
+      "matched_event_counts_by_label": {
+        "dir_scan": 47,
+        "bruteforce_login_web": 4577209,
+        "file_inclusion": 1711,
+        "cyberpanel_login_attempt": 359,
+        "cyberpanel_login_success": 1422
+      },
+      "excluded_labels": [
+        "bruteforce_login_web",
+        "cyberpanel_login_attempt",
+        "cyberpanel_login_success"
+      ]
+    },
+    "known_attack_windows": 1505,
+    "known_attack_recall": 0.9607973421926911,
+    "known_attack_recall_by_label": {
+      "dir_scan": {
+        "known_attack_windows": 43,
+        "detected_windows": 14,
+        "recall": 0.32558139534883723
+      },
+      "file_inclusion": {
+        "known_attack_windows": 1463,
+        "detected_windows": 1433,
+        "recall": 0.9794941900205059
+      }
+    },
+    "all_windows_flagged": 37801,
+    "all_windows_alert_rate": 0.1871651664141489,
+    "limitation": "Organization Y unmatched windows are unlabeled, not verified normal; external precision, accuracy, and false-positive rate cannot be calculated."
+  },
+  "artifact": "/Users/khukha/AVS-AiTD/avs_platform/model_assets/history_window_model.joblib"
+}

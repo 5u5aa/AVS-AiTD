@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: avs-aitd-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --bind 0.0.0.0:$PORT avs_platform.app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.5
+      - key: AVS_ALLOW_LOCAL_SCANNER_TEST
+        value: "0"
+      - key: AVS_REQUIRE_DEMO_AUTH
+        value: "1"
+      - key: AVS_DEMO_PASSWORD
+        sync: false
