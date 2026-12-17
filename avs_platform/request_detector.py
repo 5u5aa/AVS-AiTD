@@ -9,6 +9,7 @@ import joblib
 
 
 _ASSET_DIR = Path(__file__).resolve().parent / "model_assets"
+MAX_UPLOAD_BYTES = 4 * 1024 * 1024
 _MODEL = joblib.load(_ASSET_DIR / "sr_bh_tuned_model.joblib")
 _LABELS = joblib.load(_ASSET_DIR / "sr_bh_tuned_label_binarizer.joblib")
 _VECTORIZER = joblib.load(_ASSET_DIR / "sr_bh_tuned_tfidf_vectorizer.joblib")
@@ -71,11 +72,11 @@ def analyze_request_records(records: list[dict]) -> dict:
 def analyze_uploaded_request_file(stream: BinaryIO, filename: str) -> dict:
     """Read CSV, JSONL, or JSON array records with request and user-agent text."""
     try:
-        content = stream.read(8 * 1024 * 1024 + 1)
+        content = stream.read(MAX_UPLOAD_BYTES + 1)
     except Exception as exc:
         raise ValueError("The uploaded file could not be read.") from exc
-    if len(content) > 8 * 1024 * 1024:
-        raise ValueError("The uploaded file is larger than 8 MB.")
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise ValueError("The uploaded file is larger than 4 MB.")
     try:
         decoded = content.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
