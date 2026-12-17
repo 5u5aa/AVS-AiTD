@@ -17,7 +17,7 @@ from request_detector import analyze_uploaded_request_file
 from vulnerability_scanner import scan_missing_headers, scan_sqli, scan_xss
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
 app.config["ALLOW_LOCAL_SCANNER_TEST"] = os.environ.get("AVS_ALLOW_LOCAL_SCANNER_TEST") == "1"
 app.config["REQUIRE_DEMO_AUTH"] = os.environ.get("AVS_REQUIRE_DEMO_AUTH") == "1"
 app.config["DEMO_PASSWORD"] = os.environ.get("AVS_DEMO_PASSWORD", "")
@@ -141,7 +141,7 @@ def analyze_history_log():
 
 @app.errorhandler(413)
 def upload_too_large(error):
-    message = "Uploaded file exceeds the 8 MB limit."
+    message = "Uploaded file exceeds the 4 MB limit."
     if request.path in {"/api/analyze-requests", "/api/analyze-history"}:
         return jsonify({"error": message}), 413
     return message, 413
