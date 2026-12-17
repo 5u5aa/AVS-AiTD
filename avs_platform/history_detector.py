@@ -119,7 +119,7 @@ def _recommendations(window: dict[str, Any]) -> list[str]:
     if sum(v for code, v in statuses.items() if code >= 500) >= 3:
         recommendations.append("Correlate these events with application and server error logs to identify the cause of server failures.")
     if not recommendations:
-        recommendations.append("Review this time window alongside authentication and application logs before taking action.")
+        recommendations.append("Compare this time window with related authentication or application logs, if available, to check whether the activity was expected.")
     return recommendations
 
 
@@ -162,19 +162,29 @@ def analyze_uploaded_history_file(file: BinaryIO, filename: str = "") -> dict[st
 
     normal_count = suspicious_count = 0
     findings = []
+    severity_counts = {"High": 0, "Medium": 0, "Low": 0}
+    timeline_start = min(bucket for _, bucket in keys) * WINDOW_SECONDS
+    timeline_end = max(bucket for _, bucket in keys) * WINDOW_SECONDS
+    timeline_step = max(WINDOW_SECONDS, ((timeline_end - timeline_start + 499 * WINDOW_SECONDS - 1) // (499 * WINDOW_SECONDS)) * WINDOW_SECONDS)
+    timeline_length = (timeline_end - timeline_start) // timeline_step + 1
+    timeline_counts = [0] * timeline_length
     for key, prediction, probabilities_row in zip(keys, predictions, probabilities):
         window = windows[key]
         if int(prediction) != 1:
             normal_count += 1
             continue
         suspicious_count += 1
+        timeline_index = ((key[1] * WINDOW_SECONDS) - timeline_start) // timeline_step
+        timeline_counts[timeline_index] += 1
         score = float(probabilities_row[suspicious_index])
+        severity = _severity(score)
+        severity_counts[severity] += 1
         start = datetime.fromtimestamp(key[1] * WINDOW_SECONDS, timezone.utc).isoformat()
         status_counts = window["statuses"]
         findings.append({
             "source_id": source_ids[key[0]],
             "window_start_utc": start,
-            "severity": _severity(score),
+            "severity": severity,
             "model_score_percent": round(score * 100, 1),
             "evidence": {
                 "requests": int(window["n"]),
@@ -197,6 +207,12 @@ def analyze_uploaded_history_file(file: BinaryIO, filename: str = "") -> dict[st
         "windows_analyzed": len(windows),
         "normal_windows": normal_count,
         "suspicious_windows": suspicious_count,
+        "severity_distribution": severity_counts,
+        "activity_timeline_interval_seconds": timeline_step,
+        "activity_timeline": [
+            {"timestamp": datetime.fromtimestamp(timeline_start + index * timeline_step, timezone.utc).isoformat(), "suspicious_windows": count}
+            for index, count in enumerate(timeline_counts)
+        ],
         "severity_bands": {"Low": "score below 65%", "Medium": "65% to below 85%", "High": "85% or above"},
         "severity_note": "The model score is not a calibrated probability of compromise; severity thresholds are provisional.",
         "findings_returned": len(findings),
