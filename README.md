@@ -12,7 +12,7 @@ The model artifacts in `avs_platform/model_assets/` and the legacy artifacts in 
 
 The historical-analysis form accepts Apache combined access logs or AVS pipe-separated activity logs up to 8 MB. It does not accept arbitrary public dataset formats. A real Apache access log from a website you are authorized to administer can be uploaded from any device, but evaluation performance on real production traffic has not been established by the controlled holdout metrics.
 
-The scanner sends a small number of requests to a URL submitted by an authenticated user. Scan only sites you own or have permission to assess. SQLi and XSS checks require a query parameter already present in the URL; these checks do not crawl pages or submit forms. The scanner also blocks local/private destinations and does not follow redirects.
+The scanner sends a small number of requests to a URL submitted by an authenticated user. Scan only sites you own or have permission to assess. SQLi and XSS checks require a query parameter already present in the URL; these checks do not crawl pages or submit forms. The scanner blocks local/private destinations and follows at most three redirects after revalidating each destination.
 
 Free Render services may sleep after inactivity and take about a minute to wake. Uploaded files and generated reports are not retained on the server after the request; download reports before leaving the page.
 
