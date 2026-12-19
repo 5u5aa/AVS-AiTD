@@ -7,14 +7,11 @@ import time
 import numpy as np
 import joblib
 
-from scipy.sparse import csr_matrix, hstack
+from scipy.sparse import hstack
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.preprocessing import MultiLabelBinarizer, StandardScaler
-from sklearn.impute import SimpleImputer
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.linear_model import SGDClassifier
@@ -22,12 +19,11 @@ from sklearn.metrics import (
     classification_report,
     f1_score,
     hamming_loss,
-    precision_recall_fscore_support,
 )
 
-# ==========================================================
+  
 # CONFIGURATION
-# ==========================================================
+  
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -43,9 +39,9 @@ RANDOM_STATE = 42
 
 EXCLUDED_LABELS = {"248 - Command Injection"}
 
-# ==========================================================
+  
 # LOAD DATA USING RESERVOIR SAMPLING
-# ==========================================================
+  
 
 print("=" * 70)
 print("AVS-AiTD HYBRID THREAT DETECTION MODEL")
@@ -96,9 +92,9 @@ if not sample:
 
 print(f"\nSample loaded: {len(sample):,} records.")
 
-# ==========================================================
+  
 # PREPARE TEXT, STRUCTURED FEATURES, LABELS, AND GROUPS
-# ==========================================================
+  
 
 print("\nPreparing model inputs...")
 
@@ -157,9 +153,9 @@ for index, label in enumerate(classes):
 if len(classes) < 2:
     raise RuntimeError("Too few attack categories were found.")
 
-# ==========================================================
+  
 # GROUP-AWARE TRAIN / VALIDATION / TEST SPLIT
-# ==========================================================
+  
 
 print("\nCreating train, validation, and test splits...")
 
@@ -232,9 +228,9 @@ if np.any(train_counts == 0):
         + ". We must correct the split before training."
     )
 
-# ==========================================================
+  
 # TEXT FEATURES
-# ==========================================================
+  
 
 print("\nBuilding text features...")
 
@@ -262,9 +258,9 @@ X_test_text = vectorizer.transform(
 
 print(f"Text training matrix: {X_train_text.shape}")
 
-# ==========================================================
+  
 # STRUCTURED FEATURES
-# ==========================================================
+  
 
 print("\nBuilding structured HTTP features...")
 
@@ -297,9 +293,9 @@ X_test_struct = scaler.transform(X_test_struct)
 
 print(f"Structured training matrix: {X_train_struct.shape}")
 
-# ==========================================================
+  
 # COMBINE TEXT + STRUCTURED FEATURES
-# ==========================================================
+  
 
 print("\nCombining both feature sets...")
 
@@ -339,9 +335,9 @@ del (
 )
 gc.collect()
 
-# ==========================================================
+  
 # TRAIN MULTI-LABEL CLASSIFIER
-# ==========================================================
+  
 
 print("\nTraining hybrid classifier...")
 start_time = time.time()
@@ -366,9 +362,9 @@ model.fit(X_train, y_train)
 
 print(f"Training finished in {(time.time() - start_time) / 60:.2f} minutes.")
 
-# ==========================================================
+  
 # VALIDATION: TUNE PER-LABEL THRESHOLDS
-# ==========================================================
+  
 
 print("\nTuning thresholds on validation data only...")
 
@@ -418,9 +414,9 @@ for i, label in enumerate(classes):
 del val_probabilities, X_val
 gc.collect()
 
-# ==========================================================
+  
 # FINAL TEST EVALUATION
-# ==========================================================
+  
 
 print("\nEvaluating on the held-out test set...")
 
@@ -488,9 +484,9 @@ print(
     )
 )
 
-# ==========================================================
+  
 # SAVE EXPERIMENTAL MODEL AND PREPROCESSORS
-# ==========================================================
+  
 
 print("\nSaving the separate hybrid model...")
 
