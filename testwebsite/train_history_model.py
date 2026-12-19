@@ -16,7 +16,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import Any, BinaryIO, TextIO
+from typing import Any, TextIO
 
 import joblib
 from sklearn.ensemble import RandomForestClassifier
