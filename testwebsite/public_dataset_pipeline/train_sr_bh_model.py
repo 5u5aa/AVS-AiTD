@@ -17,9 +17,9 @@ from sklearn.metrics import (
     hamming_loss,
 )
 
-# ==========================================
+ 
 # CONFIGURATION
-# ==========================================
+ 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -40,9 +40,9 @@ EXCLUDED_LABELS = {"248 - Command Injection"}
 
 random.seed(RANDOM_STATE)
 
-# ==========================================
+ 
 # LOAD A RANDOM SAMPLE
-# ==========================================
+ 
 
 print("Reading dataset and selecting a random sample...")
 print(f"Target sample size: {SAMPLE_SIZE:,}")
@@ -92,9 +92,9 @@ groups = [item["group"] for item in sample]
 del sample
 gc.collect()
 
-# ==========================================
+ 
 # PREPARE MULTI-LABEL TARGETS
-# ==========================================
+ 
 
 print("\nPreparing attack categories...")
 
@@ -126,9 +126,9 @@ if np.any(y.sum(axis=0) < 2):
         + ". We need to adjust the sampling."
     )
 
-# ==========================================
+ 
 # GROUP-AWARE TRAIN/TEST SPLIT
-# ==========================================
+ 
 
 print("\nSplitting related requests into groups...")
 
@@ -177,9 +177,9 @@ if np.any(train_counts == 0):
         + ". We must adjust the split before training."
     )
 
-# ==========================================
+ 
 # TEXT VECTORIZATION
-# ==========================================
+ 
 
 print("\nLearning text features from TRAINING data only...")
 
@@ -220,9 +220,9 @@ print(
 del test_texts, texts, labels_per_row, y
 gc.collect()
 
-# ==========================================
+ 
 # TRAIN MODEL
-# ==========================================
+ 
 
 print("\nTraining multi-label threat detection model...")
 print("Please allow time for training to finish.")
@@ -244,9 +244,9 @@ model.fit(X_train, y_train)
 
 print("\nTraining completed!")
 
-# ==========================================
+ 
 # EVALUATE MODEL
-# ==========================================
+ 
 
 print("\nPredicting unseen test records...")
 
@@ -295,9 +295,9 @@ print(
     round(hamming_loss(y_test, predictions), 4),
 )
 
-# ==========================================
+ 
 # NORMAL VS ATTACK EVALUATION
-# ==========================================
+ 
 
 print("\n" + "=" * 65)
 print("NORMAL VS ATTACK RESULTS")
@@ -319,9 +319,9 @@ print(
     )
 )
 
-# ==========================================
+ 
 # SAVE MODEL
-# ==========================================
+ 
 
 print("\nSaving trained model...")
 
