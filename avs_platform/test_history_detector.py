@@ -25,9 +25,9 @@ class HistoryDetectorApiTests(unittest.TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         page = response.get_data(as_text=True)
-        self.assertIn("Historical log threat detection", page)
+        self.assertIn("Historical threat detection", page)
         self.assertIn("/api/analyze-history", page)
-        self.assertIn("Download JSON report", page)
+        self.assertIn("Download report (JSON)", page)
 
     def test_normal_pipe_log_has_no_false_alert(self):
         content = "".join(
