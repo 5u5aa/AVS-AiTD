@@ -1,9 +1,8 @@
-import hmac
 import os
 import sys
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request
 
 PLATFORM_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = PLATFORM_DIR.parent
@@ -19,30 +18,7 @@ from vulnerability_scanner import scan_missing_headers, scan_sqli, scan_xss
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
 app.config["ALLOW_LOCAL_SCANNER_TEST"] = os.environ.get("AVS_ALLOW_LOCAL_SCANNER_TEST") == "1"
-app.config["REQUIRE_DEMO_AUTH"] = os.environ.get("AVS_REQUIRE_DEMO_AUTH") == "1"
-app.config["DEMO_PASSWORD"] = os.environ.get("AVS_DEMO_PASSWORD", "")
 
-
-@app.before_request
-def require_demo_password():
-    """Protect a public demo when enabled by the hosting environment."""
-    if not app.config["REQUIRE_DEMO_AUTH"] or request.path == "/healthz":
-        return None
-    password = app.config["DEMO_PASSWORD"]
-    if not password:
-        return jsonify({"error": "Demo access has not been configured."}), 503
-    credentials = request.authorization
-    if (
-        credentials
-        and credentials.username == "supervisor"
-        and hmac.compare_digest(credentials.password or "", password)
-    ):
-        return None
-    return Response(
-        "Enter the demo username and password to continue.",
-        401,
-        {"WWW-Authenticate": 'Basic realm="AVS-AiTD demo"'},
-    )
 
 
 @app.route("/")
@@ -70,7 +46,6 @@ def test_ai():
 @app.route("/analyze", methods=["POST"])
 def analyze():
     log_file = request.files.get("log_file")
-
     if not log_file:
         return "No log file uploaded.", 400
 
