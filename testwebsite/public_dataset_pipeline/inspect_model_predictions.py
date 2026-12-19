@@ -3,7 +3,6 @@ import json
 import joblib
 import numpy as np
 
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
