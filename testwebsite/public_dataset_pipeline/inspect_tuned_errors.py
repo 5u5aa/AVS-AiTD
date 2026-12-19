@@ -8,9 +8,9 @@ from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import precision_recall_fscore_support
 
 
-# --------------------------------------------------
+  
 # Paths and configuration
-# --------------------------------------------------
+  
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -37,9 +37,9 @@ WEAK_LABELS = [
 ]
 
 
-# --------------------------------------------------
+  
 # Load the same reservoir sample used for training
-# --------------------------------------------------
+  
 
 def load_sample():
     random.seed(RANDOM_SEED)
@@ -67,9 +67,9 @@ def load_sample():
     return sample
 
 
-# --------------------------------------------------
+  
 # Prepare text, labels, and groups
-# --------------------------------------------------
+  
 
 def prepare_data(sample):
     texts = []
@@ -101,9 +101,9 @@ def prepare_data(sample):
     )
 
 
-# --------------------------------------------------
+  
 # Main evaluation
-# --------------------------------------------------
+  
 
 def main():
     sample = load_sample()
@@ -162,9 +162,9 @@ def main():
         probabilities >= threshold_values.reshape(1, -1)
     ).astype(np.uint8)
 
-    # --------------------------------------------------
+      
     # Overall metrics
-    # --------------------------------------------------
+      
 
     precision, recall, f1, support = (
         precision_recall_fscore_support(
@@ -214,9 +214,9 @@ def main():
             f"{false_negatives:8d}"
         )
 
-    # --------------------------------------------------
+      
     # Inspect individual errors for weaker categories
-    # --------------------------------------------------
+      
 
     print("\n" + "=" * 90)
     print("EXAMPLES OF FALSE POSITIVES AND FALSE NEGATIVES")
