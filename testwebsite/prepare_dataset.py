@@ -18,8 +18,7 @@ with open(input_file, "r", newline="") as infile:
     rows = list(reader)
 
 
-# The generated dataset is already chronological,
-# but we sort it to make sure events are processed in time order.
+# Sorting generated dataset to make sure events are processed in time order.
 rows.sort(key=lambda row: row["timestamp"])
 
 
