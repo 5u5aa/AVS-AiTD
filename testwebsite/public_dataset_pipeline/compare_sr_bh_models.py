@@ -3,10 +3,8 @@ import json
 import random
 import gc
 import time
-import warnings
 
 import numpy as np
-import joblib
 
 from scipy.sparse import hstack
 
@@ -23,10 +21,7 @@ from sklearn.metrics import (
     accuracy_score,
 )
 
-# ==========================================================
 # CONFIGURATION
-# ==========================================================
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "prepared", "sr_bh_features.jsonl")
 MODEL_DIR = os.path.join(BASE_DIR, "models")
@@ -42,10 +37,7 @@ RESULTS_PATH = os.path.join(
     MODEL_DIR, "sr_bh_comparison_results.json"
 )
 
-# ==========================================================
 # LOAD THE SAME RESERVOIR SAMPLE
-# ==========================================================
-
 print("=" * 75)
 print("AVS-AiTD CONTROLLED MODEL COMPARISON")
 print("=" * 75)
@@ -92,10 +84,7 @@ if not sample:
 
 print(f"Sample loaded: {len(sample):,}")
 
-# ==========================================================
 # PREPARE INPUTS AND LABELS
-# ==========================================================
-
 print("\nPreparing inputs...")
 
 texts = []
@@ -144,10 +133,7 @@ classes = list(mlb.classes_)
 print(f"Records: {len(texts):,}")
 print(f"Attack categories: {len(classes)}")
 
-# ==========================================================
 # REPRODUCIBLE GROUP SPLITS
-# ==========================================================
-
 print("\nCreating group-based splits...")
 
 groups_array = np.asarray(groups, dtype=object)
@@ -201,10 +187,7 @@ if missing:
         "Training split missing categories: " + ", ".join(missing)
     )
 
-# ==========================================================
 # BUILD TEXT FEATURES
-# ==========================================================
-
 print("\nBuilding text features...")
 
 text_vectorizer = TfidfVectorizer(
@@ -231,9 +214,9 @@ X_test_text = text_vectorizer.transform(
 
 print("Text feature matrix:", X_train_text.shape)
 
-# ==========================================================
+  
 # BUILD STRUCTURED FEATURES
-# ==========================================================
+  
 
 print("\nBuilding structured features...")
 
@@ -262,9 +245,9 @@ X_test_struct = scaler.transform(X_test_struct)
 
 print("Structured feature matrix:", X_train_struct.shape)
 
-# ==========================================================
+  
 # PREPARE THE TWO FEATURE CONFIGURATIONS
-# ==========================================================
+  
 
 print("\nCombining hybrid features...")
 
@@ -298,9 +281,9 @@ gc.collect()
 del texts, feature_dicts, labels_per_row
 gc.collect()
 
-# ==========================================================
+  
 # EVALUATION HELPER
-# ==========================================================
+  
 
 threshold_grid = np.arange(0.10, 0.901, 0.05)
 
@@ -462,9 +445,9 @@ def evaluate_configuration(name, X_train, X_val, X_test, balanced):
 
     return result
 
-# ==========================================================
+  
 # RUN CONTROLLED EXPERIMENTS SEQUENTIALLY
-# ==========================================================
+  
 
 results = {
     "sample_size": SAMPLE_SIZE,
@@ -508,9 +491,9 @@ results["experiments"].append(
     )
 )
 
-# ==========================================================
+  
 # SAVE COMPARISON RESULTS
-# ==========================================================
+  
 
 with open(RESULTS_PATH, "w", encoding="utf-8") as file:
     json.dump(results, file, indent=4)
