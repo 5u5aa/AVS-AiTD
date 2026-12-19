@@ -19,9 +19,9 @@ from sklearn.metrics import (
     hamming_loss,
 )
 
-# ==================================================
+ 
 # CONFIGURATION
-# ==================================================
+ 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -37,9 +37,9 @@ RANDOM_STATE = 42
 
 EXCLUDED_LABELS = {"248 - Command Injection"}
 
-# ==================================================
+ 
 # REPRODUCIBLE RANDOM SAMPLE
-# ==================================================
+ 
 
 print("Reading dataset and selecting the same random sample...")
 
@@ -85,9 +85,9 @@ groups = np.asarray(
 del sample
 gc.collect()
 
-# ==================================================
+ 
 # MULTI-LABEL TARGETS
-# ==================================================
+ 
 
 print("\nPreparing attack labels...")
 
@@ -101,9 +101,9 @@ print(f"Attack categories: {len(classes)}")
 for i, label in enumerate(classes):
     print(f"{label}: {int(y[:, i].sum()):,}")
 
-# ==================================================
+ 
 # TRAIN / VALIDATION / TEST SPLIT
-# ==================================================
+ 
 
 print("\nCreating group-aware train/validation/test splits...")
 
@@ -176,9 +176,9 @@ if np.any(train_counts == 0):
         + ", ".join(missing)
     )
 
-# ==================================================
+ 
 # TEXT FEATURES
-# ==================================================
+ 
 
 print("\nFitting TF-IDF using training text only...")
 
@@ -216,9 +216,9 @@ X_test = vectorizer.transform(test_texts)
 del val_texts, test_texts, texts, labels_per_row, y
 gc.collect()
 
-# ==================================================
+ 
 # TRAIN MODEL
-# ==================================================
+ 
 
 print("\nTraining the multi-label classifier...")
 
@@ -239,17 +239,17 @@ model.fit(X_train, y_train)
 
 print("Training complete.")
 
-# ==================================================
+ 
 # VALIDATION PROBABILITIES
-# ==================================================
+ 
 
 print("\nCalculating validation probabilities...")
 
 val_probabilities = model.predict_proba(X_val)
 
-# ==================================================
+ 
 # TUNE EACH CLASS THRESHOLD
-# ==================================================
+ 
 
 print("\nTuning thresholds using validation data only...")
 
@@ -301,9 +301,9 @@ thresholds = np.asarray(thresholds, dtype=np.float32)
 del val_probabilities
 gc.collect()
 
-# ==================================================
+ 
 # EVALUATE ON UNTOUCHED TEST DATA
-# ==================================================
+ 
 
 print("\nCalculating test probabilities...")
 
@@ -403,9 +403,9 @@ for name, predictions in [
         round(hamming_loss(y_test, predictions), 4),
     )
 
-# ==================================================
+ 
 # NORMAL VS ATTACK EVALUATION
-# ==================================================
+ 
 
 print("\n" + "=" * 70)
 print("NORMAL VS ATTACK: TUNED THRESHOLDS")
@@ -427,9 +427,9 @@ print(
     )
 )
 
-# ==================================================
+ 
 # SAVE THE EXPERIMENT
-# ==================================================
+ 
 
 print("\nSaving tuned experiment...")
 
