@@ -17,9 +17,9 @@ from sklearn.multiclass import OneVsRestClassifier
 from sklearn.linear_model import SGDClassifier
 from sklearn.metrics import f1_score
 
-# ==========================================================
+  
 # CONFIGURATION
-# ==========================================================
+  
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "prepared", "sr_bh_features.jsonl")
@@ -48,9 +48,9 @@ TARGET_CATEGORIES = [
 
 THRESHOLD_GRID = np.arange(0.10, 0.901, 0.05)
 
-# ==========================================================
+  
 # LOAD THE SAME RESERVOIR SAMPLE
-# ==========================================================
+  
 
 print("=" * 70)
 print("AVS-AiTD: EXPERIMENT C ERROR INSPECTION")
@@ -96,9 +96,9 @@ if not sample:
 
 print(f"Loaded {len(sample):,} records.")
 
-# ==========================================================
+  
 # PREPARE TEXT, FEATURES, AND LABELS
-# ==========================================================
+  
 
 print("\nPreparing inputs...")
 
@@ -145,9 +145,9 @@ classes = list(mlb.classes_)
 print(f"Records: {len(texts):,}")
 print(f"Attack categories: {len(classes)}")
 
-# ==========================================================
+  
 # REPRODUCE THE ORIGINAL DATA SPLIT
-# ==========================================================
+  
 
 print("\nRecreating the original group-based split...")
 
@@ -191,9 +191,9 @@ print(f"Training:   {len(train_idx):,}")
 print(f"Validation: {len(val_idx):,}")
 print(f"Test:       {len(test_idx):,}")
 
-# ==========================================================
+  
 # BUILD TEXT FEATURES
-# ==========================================================
+  
 
 print("\nBuilding text features...")
 
@@ -219,9 +219,9 @@ X_test_text = text_vectorizer.transform(
     [texts[i] for i in test_idx]
 )
 
-# ==========================================================
+  
 # BUILD STRUCTURED FEATURES
-# ==========================================================
+  
 
 print("\nBuilding structured features...")
 
@@ -278,9 +278,9 @@ del (
 )
 gc.collect()
 
-# ==========================================================
+  
 # TRAIN EXPERIMENT C
-# ==========================================================
+  
 
 print("\nTraining Experiment C: hybrid, unbalanced...")
 
@@ -306,9 +306,9 @@ with warnings.catch_warnings():
 
 print("Training completed.")
 
-# ==========================================================
+  
 # TUNE THRESHOLDS USING VALIDATION ONLY
-# ==========================================================
+  
 
 print("\nTuning thresholds on validation data...")
 
@@ -347,9 +347,9 @@ for i, label in enumerate(classes):
 del val_probabilities
 gc.collect()
 
-# ==========================================================
+  
 # PREDICT HELD-OUT TEST SET
-# ==========================================================
+  
 
 print("\nPredicting the held-out test set...")
 
@@ -359,9 +359,9 @@ predictions = (
     probabilities >= thresholds.reshape(1, -1)
 ).astype(np.uint8)
 
-# ==========================================================
+  
 # INSPECT ERRORS
-# ==========================================================
+  
 
 print("\n" + "=" * 70)
 print("ERROR SUMMARY FOR SELECTED CATEGORIES")
@@ -421,9 +421,9 @@ for label in TARGET_CATEGORIES:
                 "user_agent_text": user_agents[test_idx[index]],
             })
 
-# ==========================================================
+  
 # SAVE ERROR EXAMPLES
-# ==========================================================
+  
 
 os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
 
