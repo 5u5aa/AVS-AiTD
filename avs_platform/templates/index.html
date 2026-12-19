@@ -11,9 +11,11 @@
 <body>
   <section id="splash" class="splash" aria-label="AVS-AiTD loading">
     <div class="splash-brand">
-      <div class="brand-mark large" aria-hidden="true"><span>A</span><i></i></div>
+      <div class="brand-mark large" aria-hidden="true">
+        <img src="{{ url_for('static', filename='AVS-AiTD logo.jpg') }}" alt="">
+      </div>
       <div class="splash-name">AVS-AiTD</div>
-      <p>Web security, made clear.</p>
+      <p>Scan - Detect - Understand</p>
       <div class="splash-progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
@@ -21,14 +23,16 @@
   <div id="application" class="application" hidden>
     <header class="topbar">
       <a class="brand" href="#home" aria-label="AVS-AiTD home" data-home>
-        <span class="brand-mark" aria-hidden="true"><span>A</span><i></i></span>
-        <span class="brand-copy"><strong>AVS-AiTD</strong><small>Web security workspace</small></span>
+        <span class="brand-mark" aria-hidden="true">
+          <img src="{{ url_for('static', filename='AVS-AiTD logo.jpg') }}" alt="">
+        </span>
+        <span class="brand-copy"><strong>AVS-AiTD</strong><small>Security Analysis Platform</small></span>
       </a>
     </header>
 
     <main>
       <section id="home-view" class="view home-view" aria-labelledby="home-title">
-        <div class="eyebrow">YOUR SECURITY DASHBOARD</div>
+        <div class="eyebrow">	ANALYSIS DASHBOARD</div>
         <h1 id="home-title">What would you like to check?</h1>
         <p class="lead">Choose a tool to start</p>
         <div class="tool-grid">
@@ -43,7 +47,7 @@
             <span class="tool-icon threat-icon" aria-hidden="true">✳</span>
             <span class="tool-label">LOG INTELLIGENCE</span>
             <strong>Historical threat detection</strong>
-            <span class="tool-description">Upload a website access log and review suspicious activity across five-minute windows.</span>
+            <span class="tool-description">Upload a website access log and review suspicious activity.</span>
             <span class="tool-bottom"><span>AI-based historical log analysis</span><span class="arrow" aria-hidden="true">↗</span></span>
           </button>
         </div>
