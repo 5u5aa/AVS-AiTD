@@ -38,38 +38,38 @@ def login():
     return render_template("index.html")
 
 
-@app.route("/search") #http://127.0.0.1:5000/search?q=test
+@app.route("/search") 
 def search():
     query = request.args.get("q", "")
     write_log(f"search:{query}")
     return f"Search recorded: {query}"
 
 
-@app.errorhandler(404) #http://127.0.0.1:5000/not-found
+@app.errorhandler(404) 
 def page_not_found(error):
     write_log("page_not_found", 404)
     return "Page not found.", 404
 
 
-@app.route("/admin") #http://127.0.0.1:5000/admin
+@app.route("/admin") 
 def admin():
     write_log("unauthorized_admin_access", 403)
     return "Access denied.", 403
 
 
-@app.route("/logout") #http://127.0.0.1:5000/logout
+@app.route("/logout") 
 def logout():
     write_log("logout")
     return "Logged out."
 
 
-@app.route("/download") #http://127.0.0.1:5000/download
+@app.route("/download") 
 def download():
     write_log("file_download")
     return "File download recorded."
 
 
-@app.route("/admin/download") #http://127.0.0.1:5000/admin/download
+@app.route("/admin/download") 
 def admin_download():
     write_log("unauthorized_file_access", 403)
     return "Access denied.", 403
