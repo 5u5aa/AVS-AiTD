@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 from collections import Counter
 
-# --------------------------------------------------
+  
 # Paths
-# --------------------------------------------------
+  
 
 PROJECT_DIR = Path(__file__).resolve().parent
 INPUT_FILE = (
@@ -19,9 +19,9 @@ OUTPUT_DIR = PROJECT_DIR / "prepared"
 OUTPUT_FILE = OUTPUT_DIR / "sr_bh_features.jsonl"
 SUMMARY_FILE = OUTPUT_DIR / "dataset_summary.json"
 
-# --------------------------------------------------
+  
 # Label configuration
-# --------------------------------------------------
+  
 
 NORMAL_LABEL = "000 - Normal"
 
