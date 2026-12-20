@@ -31,8 +31,7 @@ def main():
         for row in reader:
             total_rows += 1
 
-            # Identify a request using its method, request line,
-            # and body. Exclude IP addresses and timestamps.
+            # Identify a request using its method, request line and body. Exclude IP addresses and timestamps
             request_key = (
                 row.get("request_http_method", ""),
                 row.get("request_http_request", ""),
