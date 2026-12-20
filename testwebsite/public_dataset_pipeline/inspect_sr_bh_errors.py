@@ -20,7 +20,6 @@ from sklearn.metrics import f1_score
   
 # CONFIGURATION
   
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "prepared", "sr_bh_features.jsonl")
 OUTPUT_PATH = os.path.join(BASE_DIR, "models", "sr_bh_error_examples.csv")
@@ -37,7 +36,8 @@ CATEGORICAL_FIELDS = {
     "response_status_code",
 }
 
-# Inspect these categories first.
+# Inspect these categories first
+
 TARGET_CATEGORIES = [
     "153 - Input Data Manipulation",
     "88 - OS Command Injection",
@@ -51,7 +51,6 @@ THRESHOLD_GRID = np.arange(0.10, 0.901, 0.05)
   
 # LOAD THE SAME RESERVOIR SAMPLE
   
-
 print("=" * 70)
 print("AVS-AiTD: EXPERIMENT C ERROR INSPECTION")
 print("=" * 70)
@@ -98,7 +97,6 @@ print(f"Loaded {len(sample):,} records.")
 
   
 # PREPARE TEXT, FEATURES, AND LABELS
-  
 
 print("\nPreparing inputs...")
 
@@ -147,7 +145,6 @@ print(f"Attack categories: {len(classes)}")
 
   
 # REPRODUCE THE ORIGINAL DATA SPLIT
-  
 
 print("\nRecreating the original group-based split...")
 
@@ -193,7 +190,6 @@ print(f"Test:       {len(test_idx):,}")
 
   
 # BUILD TEXT FEATURES
-  
 
 print("\nBuilding text features...")
 
@@ -221,7 +217,6 @@ X_test_text = text_vectorizer.transform(
 
   
 # BUILD STRUCTURED FEATURES
-  
 
 print("\nBuilding structured features...")
 
@@ -248,7 +243,8 @@ X_train_struct = scaler.fit_transform(X_train_struct)
 X_val_struct = scaler.transform(X_val_struct)
 X_test_struct = scaler.transform(X_test_struct)
 
-# Combine text and structured features.
+# Combine text and structured features
+
 X_train = hstack(
     [X_train_text, X_train_struct],
     format="csr",
@@ -281,7 +277,6 @@ gc.collect()
   
 # TRAIN EXPERIMENT C
   
-
 print("\nTraining Experiment C: hybrid, unbalanced...")
 
 classifier = OneVsRestClassifier(
@@ -308,7 +303,6 @@ print("Training completed.")
 
   
 # TUNE THRESHOLDS USING VALIDATION ONLY
-  
 
 print("\nTuning thresholds on validation data...")
 
@@ -349,7 +343,6 @@ gc.collect()
 
   
 # PREDICT HELD-OUT TEST SET
-  
 
 print("\nPredicting the held-out test set...")
 
@@ -361,7 +354,6 @@ predictions = (
 
   
 # INSPECT ERRORS
-  
 
 print("\n" + "=" * 70)
 print("ERROR SUMMARY FOR SELECTED CATEGORIES")
@@ -398,7 +390,8 @@ for label in TARGET_CATEGORIES:
     print(f"  False negatives: {len(false_negative_indices):,}")
     print(f"  True positives:  {len(true_positive_indices):,}")
 
-    # Save up to 30 examples of each error type per category.
+    # Save up to 30 examples of each error type per category
+
     for error_type, indices in [
         ("False Positive", false_positive_indices[:30]),
         ("False Negative", false_negative_indices[:30]),
@@ -423,7 +416,6 @@ for label in TARGET_CATEGORIES:
 
   
 # SAVE ERROR EXAMPLES
-  
 
 os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
 
@@ -452,7 +444,8 @@ print(f"Saved {len(output_rows):,} examples.")
 print(f"Output file:\n{OUTPUT_PATH}")
 print("=" * 70)
 
-# Release large objects.
+# Release large objects
+
 del classifier, X_train, X_val, X_test, probabilities, predictions
 gc.collect()
 
