@@ -1,11 +1,3 @@
-"""Train and evaluate a time-window web-log threat detector.
-
-The generated test-site logs provide known normal/suspicious labels. Public
-Organization X rules contribute weakly labelled attack windows for training;
-Organization Y is kept out of training and used as an external known-attack
-coverage check. Unmatched public log lines are treated as unlabeled, not normal.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -66,7 +58,7 @@ def _add_event(window: dict[str, Any], method: str, target: str, status: int,
     window["n"] += 1
     window["methods"][method.upper()] += 1
     window["statuses"][status] += 1
-    # Do not retain raw paths or client identifiers in a feature vector.
+
     window["targets"].add(target)
     if has_query if has_query is not None else "?" in target:
         window["query_requests"] += 1
@@ -114,7 +106,7 @@ def _parse_rule_file(path: Path) -> list[tuple[str, list[re.Pattern[str]], str]]
             value = line[2:].strip()
             if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
                 value = value[1:-1]
-            # The dataset's percent signs serve as wildcard separators.
+
             pattern = ".*".join(re.escape(piece.lower()) for piece in value.split("%"))
             current["filters"].append(re.compile(pattern))
         else:
@@ -126,8 +118,7 @@ def _parse_rule_file(path: Path) -> list[tuple[str, list[re.Pattern[str]], str]]
         filters = rule.get("filters")
         if not filters:
             continue
-        # A mandatory literal in the first condition lets the streaming
-        # matcher skip most rules cheaply. Empty anchors remain candidates.
+
         first_raw = next((part for part in str(rule["_first"] if "_first" in rule else "").split("%") if part), "")
         if not first_raw:
             first_filter = filters[0].pattern
@@ -289,8 +280,7 @@ def main() -> None:
     if not x_attack:
         raise ValueError("No Organization X attack windows matched the supplied ground-truth rules.")
 
-    # X contributes only known-rule attack windows. Unmatched X windows are not
-    # treated as benign. Generated labeled windows supply both classes.
+
     X_train = [row[1] for row in train_generated]
     y_train = [row[2] for row in train_generated]
     X_train.extend(features for features, _ in x_attack)
