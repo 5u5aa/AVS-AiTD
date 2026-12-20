@@ -1,6 +1,6 @@
 # AVS-AiTD
 
-AVS-AiTD is a Flask security dashboard with two main tools: bounded website vulnerability checks and historical web-log threat analysis. A separate request-level classifier is also available through an API endpoint.
+AVS-AiTD is a Flask security dashboard with two main tools:  website vulnerability checks and historical web-log threat analysis. A separate request-level classifier is also available through an API endpoint.
 
 ## Project structure
 
