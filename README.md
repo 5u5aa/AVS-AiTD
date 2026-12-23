@@ -19,5 +19,3 @@ The dashboard's stylesheet is `avs_platform/static/dashboard.css`; Flask serves 
 - **Website scanner:** sends a small number of requests to a URL submitted by an authenticated user. SQLi and XSS checks use query parameters already present in the URL; the scanner does not crawl pages or submit forms. Local/private destinations are blocked except for the explicit local fixture test mode. Only scan systems you own or are authorized to assess.
 - **Historical log analysis:** accepts Apache combined access logs or AVS pipe-separated activity logs up to 4 MB and groups activity into five-minute windows. 
 - **HTTP request classification API:** `POST /api/analyze-requests` accepts supported CSV, JSONL, or JSON request records. See the platform README for format and model details.
-
-See [the platform README](avs_platform/README.md) for model details and evaluation reports, and [the scanner README](vulnerability_scanner/README.md) for check behavior and limitations.
